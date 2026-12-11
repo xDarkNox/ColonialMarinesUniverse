@@ -15,6 +15,7 @@
     - UPP
     - LACN
     - CMBCIU
+    - ProdigySF
     platoonsOpfor:
     - USCM
     - WEYU
@@ -27,6 +28,7 @@
     opforinship: true
     daycycleenabled: false
     thirdpartyinterval: 1800
+    roundstartthirdpartiesonground: true # round-start survivors start at the map's third-party markers
     thirdparties:
     - FreeCompanyRaiders
     - UPPLineSquadSurv
@@ -68,6 +70,7 @@
     - BiomorphsThreatCF
     - TribalsThreatCF
     - ApeThreatCF
+    - CMUThreatWorkingJoesShipment
     jobScalingFof: DefaultGovforOpforScale
     jobScalingIns: DefaultInsurgencyScale
 

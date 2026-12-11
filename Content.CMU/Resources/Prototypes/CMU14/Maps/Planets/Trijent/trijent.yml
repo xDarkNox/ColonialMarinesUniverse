@@ -16,9 +16,10 @@
     - USCM
     - RMC
     - WEYU
+    - ProdigySF
+    - CMBCIU
     platoonsOpfor:
     - UPP
-    - CMBCIU
     - HAZOPS
     - VAIPO
     defaultgovfor: RMC
@@ -27,6 +28,7 @@
     opforinship: true
     daycycleenabled: false
     thirdpartyinterval: 1800
+    roundstartthirdpartiesonground: true # round-start survivors start at the map's third-party markers
     thirdparties:
     - FreeCompanyRaiders
     - TWEParamarinesSurv

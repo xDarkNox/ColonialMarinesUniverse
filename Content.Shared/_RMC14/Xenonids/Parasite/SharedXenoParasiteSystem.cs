@@ -899,7 +899,8 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
                 RefreshIncubationMultipliers(uid);
             }
 
-            // cmu edit start: no shakes, seizures, messages or sounds until 30 seconds before the burst
+            CMUUpdateNeomorphSymptom((uid, infected), time); // CMU14: an infected host can recognize a recurring early symptom.
+            // cmu edit start: the shared late symptoms begin 30 seconds before the burst
             if (time < infected.BurstAt - TimeSpan.FromSeconds(30))
                 continue;
             // cmu edit end
@@ -1102,6 +1103,10 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
 
         if (_net.IsClient)
             return;
+
+        // CMU14: only a completed backburst spends this host for walker recruitment.
+        if (ent.Comp.BurstsFromBack)
+            EnsureComp<Content.Shared.CMU14.Xenomorphs.Pathogen.Walker.CMUBloodburstedHostComponent>(ent.Owner);
 
         var burstComp = EnsureComp<VictimBurstComponent>(ent.Owner);
         burstComp.BurstsFromBack = ent.Comp.BurstsFromBack;
